@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - VSTravel</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Popup styles */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .popup-content {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .popup-content button {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="flex" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; margin-top: 10px; color: aliceblue;">
+                    <a href="#" style="text-decoration: none; color: aliceblue;">VSTravel</a>
+                </h2>
+                <div class="flex" style="display: flex; justify-content: space-between; width: 30%;">
+                    <p>
+                        <a href="./index.html">Home</a>
+                    </p>
+                    <p>
+                        <a href="destinasion.html">Destination</a>
+                    </p>
+                    <p>
+                        <a href="./about-us.html">About</a>
+                    </p>
+                    <p>
+                        <a href="./contac-us.html">Contact</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <section class="contact-hero">
+            <h1>Get In Touch</h1>
+            <p>We'd love to hear from you</p>
+        </section>
+    </header>
+    <main>        
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h2>Contact Information</h2>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>123 Travel Street, Suite 100<br>San Francisco, CA 94107</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <p>+1 (800) 555-TRVL<br>Mon-Fri: 9am-6pm PST</p>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <p>hello@vstravel.com<br>24/7 customer support</p>
+                        </div>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject">
+                                    <option value="general">General Inquiry</option>
+                                    <option value="booking">Booking Assistance</option>
+                                    <option value="custom">Custom Trip Request</option>
+                                    <option value="feedback">Feedback</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="office-section">
+            <div class="container">
+                <h2>Our Global Offices</h2>
+                <div class="office-grid">
+                    <div class="office-card">
+                        <h3>North America</h3>
+                        <p>San Francisco, USA</p>
+                        <p>+1 (800) 555-TRVL</p>
+                    </div>
+                    <div class="office-card">
+                        <h3>Europe</h3>
+                        <p>London, UK</p>
+                        <p>+44 20 7946 0958</p>
+                    </div>
+                    <div class="office-card">
+                        <h3>Asia Pacific</h3>
+                        <p>Singapore</p>
+                        <p>+65 6011 8888</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Popup Success -->
+    <div class="popup-overlay" id="popupSuccess">
+        <div class="popup-content">
+            <h2>Success!</h2>
+            <p>Your message has been sent successfully.</p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 VSTravel. All rights reserved.</p>
+    </footer>
+    <script>
+        const form = document.getElementById('contactForm');
+        const popup = document.getElementById('popupSuccess');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            popup.style.display = 'flex';
+            form.reset();
+        });
+
+        function closePopup() {
+            popup.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
